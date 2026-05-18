@@ -7,13 +7,6 @@ estoqueProdutos = []
 agendamentos = []   
 historicoCompras = [] # Lista extra simples para o Tema Livre do Cliente
 
-# Dados iniciais de teste (opcional - pode apagar se quiser)
-users.append(["Arthur", "adm", "123", "administrador"])
-users.append(["Comerciante", "cliente", "123", "cliente"])
-rebanho.append(["Suíno/Leitão", "101", "disponível para venda"])
-rebanho.append(["Bovino de Leite", "102", "em lactação"])
-estoqueProdutos.append(["Queijo Coalho", 10.0, 30.0])
-
 while cont != 0:
     print("\n================ LOGIN ================")
     print("1-Fazer login")
@@ -117,15 +110,14 @@ while cont != 0:
                             op = int(input("Escolha: "))
 
                             if op == 1:
-                                litros = float(input("Litros produzidos: "))
+                                litros = float(input("Litros produtos: "))
                                 precoLeite = float(input("Preço de venda por litro: "))
                                 
-                                # Evita duplicar a linha "leite". Procura se já existe para somar.
                                 encontradoLeite = False
                                 for p in estoqueProdutos:
                                     if p[0].lower() == "leite":
                                         p[1] += litros
-                                        p[2] = precoLeite # Atualiza com o último preço informado
+                                        p[2] = precoLeite
                                         encontradoLeite = True
                                         break
                                 
@@ -223,7 +215,6 @@ while cont != 0:
                                             p[1] -= qtdCompra
                                             custo = qtdCompra * p[2]
                                             print(f"Compra realizada com sucesso! Valor: R${custo}")
-                                            # Salva no histórico do cliente (Tema livre)
                                             historicoCompras.append([user[1], nome, qtdCompra, custo])
                                         else:
                                             print(f"Quantidade insuficiente em estoque! Disponível: {p[1]}")
@@ -242,7 +233,6 @@ while cont != 0:
                                         encontradoAnimal = True
                                         precoAnimal = float(input("Confirme o valor combinado do animal: R$"))
                                         
-                                        # Remove o animal do rebanho pois foi vendido
                                         rebanho.remove(animal) 
                                         
                                         print(f"Animal {animal[0]} (ID: {animal[1]}) adquirido com sucesso!")
@@ -280,7 +270,7 @@ while cont != 0:
 
                         elif op == 7:
                             logado = False
-                break # Interrompe o loop de checagem de usuários já que logou e deslogou com sucesso
+                break
 
         if not encontrado:
             print("Login ou senha incorretos!")
