@@ -1,4 +1,3 @@
-    # auth.py
 usuarios = []
 usuario_logado = None
 
